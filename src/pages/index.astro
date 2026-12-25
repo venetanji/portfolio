@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Base from "@/layouts/Base.astro";
 import PolygonField from "@/components/PolygonField.astro";
-import { site, interests, education, experience, sketches, repos } from "@/data/site";
+import { site, interests, education, experience, sketches } from "@/data/site";
 import { fmtRange, getYear, authorList, getProjectImage } from "@/lib/format";
 
 const projects = (await getCollection("projects", ({ data }) => !data.draft))
@@ -15,6 +15,9 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
     const db = b.data.date?.getTime() ?? 0;
     return db - da;
   });
+
+// Teaching entries use their first link as the direct route to course materials.
+const courses = projects.filter((p) => p.data.tags?.includes("Teaching"));
 
 const publications = (await getCollection("publications", ({ data }) => !data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
@@ -87,22 +90,31 @@ const sizePattern = ["size-lg", "size-md", "size-md", "size-sm", "size-sm", "siz
     <div class="wrap">
       <p class="eyebrow">Selected work</p>
       <h2 style="max-width:20ch; margin-bottom:3rem;">
-        Installations, tools and games — built across research, teaching and practice.
+        Film, games, teaching and installations.
       </h2>
       <div class="projects">
         {projects.map((p, i) => {
           const sz = sizePattern[i % sizePattern.length];
           const img = getProjectImage(p.id);
+          const image = typeof p.data.image === "object" ? p.data.image : undefined;
+          const sizes = sz === "size-lg"
+            ? "min(92vw, 1200px)"
+            : `(max-width: 900px) 92vw, ${sz === "size-md" ? "46vw" : "30vw"}`;
           return (
             <a class:list={["project", sz]} href={`/projects/${p.id}`}>
               {img && (
-                <div class="img">
-                  <Image src={img} alt={p.data.title} widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 50vw" />
+                <div class:list={["img", { wide: image?.wide }]}>
+                  <Image
+                    src={img}
+                    alt={image?.alt ?? p.data.title}
+                    widths={[480, 800, 1200]}
+                    sizes={sizes}
+                  />
                 </div>
               )}
               <div class="meta-row" style="margin-top:1rem">
                 <span>{getYear(p.data.date) || "—"}</span>
-                <span>{p.data.featured ? "★ Featured" : "Project"}</span>
+                <span>{p.data.featured ? "★ Featured" : p.data.tags?.[0] ?? "Project"}</span>
               </div>
               <h3>{p.data.title}</h3>
               <p>{p.data.subtitle ?? p.data.summary ?? ""}</p>
@@ -149,16 +161,20 @@ const sizePattern = ["size-lg", "size-md", "size-md", "size-sm", "size-sm", "siz
     <div class="wrap">
       <p class="eyebrow">Teaching &amp; open source</p>
       <h2 style="max-width:24ch; margin-bottom:3rem;">
-        Course materials and small tools, kept open.
+        Course materials from PolyU School of Design.
       </h2>
       <div class="repo-grid">
-        {repos.map((r) => (
-          <a class="repo" href={r.href} target="_blank" rel="noopener noreferrer">
-            <span class="repo-tag">{r.tag}</span>
-            <h3>{r.name}</h3>
-            <p>{r.blurb}</p>
-            <span class="repo-cta">github.com/{r.href.replace(/^https?:\/\/github\.com\//, "")} ↗</span>
-          </a>
+        {courses.map(({ id, data }) => (
+          <article class="repo">
+            <span class="repo-tag">{id} · {getYear(data.date)}</span>
+            <h3><a href={`/projects/${id}`}>{data.title}&nbsp;→</a></h3>
+            <p>{data.summary}</p>
+            {data.links?.[0] && (
+              <div class="repo-cta">
+                <a class="cta" href={data.links[0].url}>{data.links[0].name}&nbsp;↗</a>
+              </div>
+            )}
+          </article>
         ))}
       </div>
     </div>

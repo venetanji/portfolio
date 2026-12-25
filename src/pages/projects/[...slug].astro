@@ -13,6 +13,8 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const img = getProjectImage(project.id);
+const { image } = project.data;
+const alt = typeof image === "object" ? image.alt : undefined;
 const gallery = getGallery(project.id);
 ---
 
@@ -40,7 +42,7 @@ const gallery = getGallery(project.id);
       </div>
     ) : img && (
       <div class="hero-img">
-        <Image src={img} alt={project.data.title} widths={[800, 1200, 1800]} sizes="(max-width: 1200px) 100vw, 1200px" />
+        <Image src={img} alt={alt ?? project.data.title} loading="eager" widths={[800, 1200, 1800]} sizes="(max-width: 1200px) 100vw, 1200px" />
       </div>
     )}
 
