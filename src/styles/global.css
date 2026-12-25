@@ -4,7 +4,7 @@
   --bg-soft: #14191F40;
   --fg: #E6E1CF;
   --fg-mute: #A0A4AA;
-  --fg-dim: #5C6166;
+  --fg-dim: #828990;
   --rule: #1F232C;
   --rule-strong: #2D333E;
   --accent: #FFB454;
@@ -233,8 +233,15 @@ img {
 }
 
 @media (max-width: 720px) {
-  .nav {
+  .nav a:not([href="/#work"], [href="/#teaching"]) {
     display: none;
+  }
+  .nav, .brand {
+    font-size: .72rem;
+    letter-spacing: .1em;
+  }
+  .nav a {
+    padding-block: .4rem;
   }
 }
 
@@ -614,6 +621,7 @@ img {
 .project.size-md { grid-column: span 6; }
 .project.size-sm { grid-column: span 4; }
 .project.size-md .img { aspect-ratio: 16 / 10; }
+.project .img.wide,
 .project.size-lg .img { aspect-ratio: 16 / 9; }
 
 @media (max-width: 900px) {
@@ -757,7 +765,7 @@ img {
 
 .repo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 1.5rem;
 }
 
@@ -790,12 +798,20 @@ img {
 }
 
 .repo h3 {
+  text-wrap: balance;
   margin: .2rem 0 .4rem;
   font-family: var(--mono);
   font-size: 1.4rem;
   font-weight: 500;
   letter-spacing: -.01em;
+}
+
+.repo h3 a {
   color: var(--accent);
+}
+
+.repo h3 a:hover {
+  color: var(--fg);
 }
 
 .repo p {
@@ -806,16 +822,9 @@ img {
 }
 
 .repo-cta {
-  margin-top: 1rem;
-  font-family: var(--mono);
-  font-size: .74rem;
-  letter-spacing: .1em;
-  color: var(--fg-dim);
-  word-break: break-all;
-}
-
-.repo:hover .repo-cta {
-  color: var(--accent);
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: .85rem;
 }
 
 /* ---------- Lab cards ---------- */
@@ -894,6 +903,7 @@ img {
 }
 
 .single header h1 {
+  text-wrap: balance;
   font-size: clamp(2rem, 5vw, 3.6rem);
   margin: 1rem 0 0.6rem;
 }
@@ -939,6 +949,10 @@ img {
   margin: 0 auto;
   font-size: 1.05rem;
   line-height: 1.7;
+}
+
+.prose img {
+  height: auto;
 }
 
 .prose h2 {
@@ -1066,6 +1080,11 @@ img {
   font-size: 0.72rem;
   color: var(--fg-dim);
   letter-spacing: 0.06em;
+}
+
+.colophon a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 @media (prefers-reduced-motion: reduce) {

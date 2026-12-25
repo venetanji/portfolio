@@ -22,6 +22,8 @@ const projects = defineCollection({
         z.string(),
         z.object({
           filename: z.string().optional(),
+          alt: z.string().optional(),
+          wide: z.boolean().optional(),
           focal_point: z.string().optional(),
           preview_only: z.boolean().optional(),
         }),
