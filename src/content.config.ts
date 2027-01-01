@@ -31,7 +31,7 @@ const projects = defineCollection({
       ])
       .optional(),
     links: z
-      .array(z.object({ name: z.string(), url: z.string() }))
+      .array(z.object({ name: z.string(), url: z.string(), homepageLabel: z.string().optional() }))
       .optional(),
   }),
 });

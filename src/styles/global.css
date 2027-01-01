@@ -596,10 +596,42 @@ img {
   transition: border-color 200ms ease, transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.project:hover {
+.project:hover,
+.project:focus-within {
   border-color: var(--accent);
   transform: translateY(-4px);
 }
+
+/* Let the main card remain clickable without nesting the store links. */
+.project-main { display: block; color: inherit; border-bottom: 0; }
+.project-main::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.project-main:hover, .project-main:focus-visible { color: var(--accent); border-bottom: 0; }
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  padding-top: 1rem;
+  margin-top: auto;
+}
+.project-actions a {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid var(--rule-strong);
+  font-size: .82rem;
+  line-height: 1.25;
+  color: var(--fg);
+}
+.project-actions a:hover, .project-actions a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.project-actions a span { color: var(--accent); }
 
 .project .img {
   position: relative;

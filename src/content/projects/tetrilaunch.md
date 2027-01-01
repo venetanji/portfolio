@@ -13,8 +13,10 @@ image:
 links:
   - name: Download on the App Store (iPhone and iPad)
     url: https://apps.apple.com/us/app/tetrilaunch/id6807063851
+    homepageLabel: App Store
   - name: Get Tetrilaunch on Steam
     url: https://store.steampowered.com/app/5270760/
+    homepageLabel: Steam
   - name: Official game website
     url: https://tetrilaunch.com/
 ---
