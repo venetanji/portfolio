@@ -12,6 +12,7 @@ links:
     url: https://youtu.be/R8RX_ydu4p8
   - name: Pipeline source (creative-skills)
     url: https://github.com/venetanji/creative-skills
+tags: [Film, Music video, Generative AI]
 image:
   filename: featured.jpg
   focal_point: Smart

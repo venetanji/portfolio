@@ -2,7 +2,7 @@ export const site = {
   title: "Giovanni Lion",
   firstName: "Giovanni",
   lastName: "Lion",
-  role: "Researcher · Generative AI · Creative Code",
+  role: "Agentic engineering for games and media",
   email: "giovanni.lion@gmail.com",
   // Hero deck — short, scannable, no duplication with the About paragraph.
   bio: "Researcher and builder working at the intersection of generative AI and creative practice. PhD in Design from The Hong Kong Polytechnic University, 2025.",
@@ -16,7 +16,7 @@ export const site = {
     "Composing on an OP-Z; competing in Ultimate Frisbee.",
   ],
   description:
-    "Giovanni Lion — researcher and builder working at the intersection of generative AI and creative practice.",
+    "Giovanni Lion — agentic engineering for games and media, generative AI research and creative practice.",
 };
 
 export const interests = [

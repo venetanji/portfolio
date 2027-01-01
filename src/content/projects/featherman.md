@@ -8,6 +8,7 @@ summary: A mobile game built with international students in Hong Kong, raising
   awareness about wetlands and migratory birds. Developed in partnership with
   WWF Mai Po Nature Reserve in 2015. The native restoration is now available
   on desktop, with the iOS update awaiting App Review.
+tags: [Game, Conservation, Rust]
 image:
   filename: featured.jpeg
   focal_point: Smart

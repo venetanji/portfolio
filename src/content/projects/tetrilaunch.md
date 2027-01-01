@@ -8,7 +8,8 @@ weight: -4
 tags: [Game, Physics, Puzzle, Rust]
 image:
   wide: true
-  alt: A yellow scrapyard cannon fires an old television into a neon sunset beneath the northern lights.
+  banner: true
+  alt: The Tetrilaunch logo beside a yellow scrapyard cannon firing a television into a neon sunset.
 links:
   - name: Download on the App Store (iPhone and iPad)
     url: https://apps.apple.com/us/app/tetrilaunch/id6807063851

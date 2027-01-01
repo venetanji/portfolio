@@ -17,6 +17,7 @@ links:
     url: https://github.com/venetanji/creative-skills
   - name: Project spec / scenes YAML
     url: https://github.com/venetanji/creative-scripts/blob/main/music-videos/the-best-thing-ever.yaml
+tags: [Film, Music video, Generative AI]
 image:
   filename: featured.jpg
   focal_point: Smart
