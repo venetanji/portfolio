@@ -1,17 +1,19 @@
 ---
-title: Mosslight
+title: "Mosslight: Nightshade"
 subtitle: A shapeshifting roguelite metroidvania where a change of perspective opens a path.
-summary: A playable browser prototype that generates caves for both side-on platforming and overhead exploration.
+summary: A procedural, perspective-shifting adventure available in the browser and as a public iPhone and iPad beta.
 date: "2026"
 featured: true
 weight: -3
-tags: [Game, Procedural generation, Prototype]
+tags: [Game, Procedural generation, Roguelite]
 image:
   wide: true
   alt: A green slime faces a violet shrine and a burrowing enemy in a torchlit stone chamber.
 links:
   - name: Play Mosslight in your browser
     url: https://venetanji.github.io/mosslight/
+  - name: Join the iPhone and iPad beta on TestFlight
+    url: https://testflight.apple.com/join/8D3zW3jh
   - name: Explore the source on GitHub
     url: https://github.com/venetanji/mosslight
 ---
@@ -34,5 +36,7 @@ runs, but a shrine has to make sense on both sides of the switch. Enemies
 keep their combat state through the transition, so a change of view
 won't get you out of a fight.
 
-Try it in the browser prototype. Stand by a violet crystal and press
-**Enter** to shift.
+The browser version is playable now, and the iPhone and iPad edition is
+available as a public TestFlight beta. Stand by a violet crystal in the
+browser and press **Enter** to shift. The beta is a preview release, not
+an App Store launch.
