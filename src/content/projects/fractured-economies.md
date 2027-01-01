@@ -12,6 +12,7 @@ image:
 links:
   - name: Play Fractured Economies
     url: https://fractured-economies.pages.dev/
+    homepageLabel: Play in browser
 ---
 
 A factory can produce more while its workers take home less. I built
