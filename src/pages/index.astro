@@ -124,8 +124,10 @@ const sizePattern = ["size-lg", "size-md", "size-md", "size-sm", "size-sm", "siz
               const sizes = sz === "size-lg"
                 ? "min(92vw, 1200px)"
                 : `(max-width: 900px) 92vw, ${sz === "size-md" ? "46vw" : "30vw"}`;
+              const quickLinks = p.data.links?.filter((link) => link.homepageLabel) ?? [];
               return (
-                <a class:list={["project", sz]} href={`/projects/${p.id}`}>
+                <article class:list={["project", sz]}>
+                  <a class="project-main" href={`/projects/${p.id}`}>
                   {img && (
                     <div class:list={["img", { wide: image?.wide, banner: image?.banner }]}>
                       <Image src={img} alt={image?.alt ?? p.data.title} widths={[480, 800, 1200]} sizes={sizes} />
@@ -137,7 +139,17 @@ const sizePattern = ["size-lg", "size-md", "size-md", "size-sm", "size-sm", "siz
                   </div>
                   <h4>{p.data.title}</h4>
                   <p>{p.data.subtitle ?? p.data.summary ?? ""}</p>
-                </a>
+                  </a>
+                  {quickLinks.length > 0 && (
+                    <div class="project-actions" aria-label={`${p.data.title} download and play links`} role="group">
+                      {quickLinks.map((link) => (
+                        <a href={link.url} aria-label={`${p.data.title}: ${link.homepageLabel}`}>
+                          {link.homepageLabel}<span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </article>
               );
             })}
           </div>

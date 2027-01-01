@@ -13,8 +13,10 @@ image:
 links:
   - name: Play Mosslight in your browser
     url: https://venetanji.github.io/mosslight/
+    homepageLabel: Play in browser
   - name: Join the iPhone and iPad beta on TestFlight
     url: https://testflight.apple.com/join/8D3zW3jh
+    homepageLabel: TestFlight beta
   - name: Explore the source on GitHub
     url: https://github.com/venetanji/mosslight
 ---
