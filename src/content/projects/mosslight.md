@@ -8,7 +8,8 @@ weight: -3
 tags: [Game, Procedural generation, Roguelite]
 image:
   wide: true
-  alt: A green slime faces a violet shrine and a burrowing enemy in a torchlit stone chamber.
+  banner: true
+  alt: The Mosslight logo beside a green slime perched above a luminous cavern waterfall.
 links:
   - name: Play Mosslight in your browser
     url: https://venetanji.github.io/mosslight/

@@ -349,6 +349,14 @@ img {
   color: var(--accent);
 }
 
+.hero .hero-name {
+  margin: 0 0 1.15rem;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  font-weight: 500;
+  color: var(--fg);
+}
+
 .hero .tag {
   font-family: var(--mono);
   font-size: 0.85rem;
@@ -551,6 +559,26 @@ img {
 
 /* ---------- Projects ---------- */
 
+.work-title { margin-bottom: 1.5rem; }
+.work-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.65rem;
+  padding: .6rem 0 1.7rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: .9rem;
+}
+.work-nav a, .course-links a { color: var(--fg-mute); }
+.work-nav a:hover, .work-nav a:focus-visible, .course-links a:hover { color: var(--accent); }
+.work-group { scroll-margin-top: 6rem; }
+.work-group + .work-group { margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: 2rem; border-top: 1px solid var(--rule); }
+.work-group-heading { margin: 0 0 1.8rem; }
+.work-group-heading h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin: 0 0 .45rem; }
+.work-group-heading p { color: var(--fg-mute); margin: 0; max-width: 68ch; font-size: .95rem; }
+.course-links { display: flex; flex-wrap: wrap; gap: .8rem 2rem; margin-top: 1.35rem; }
+
+
 .projects {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -605,7 +633,8 @@ img {
   color: var(--fg-mute);
 }
 
-.project h3 {
+.project h4 {
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
   margin: 1rem 0 0.4rem;
   font-family: var(--serif);
   font-weight: 500;
@@ -623,6 +652,9 @@ img {
 .project.size-md .img { aspect-ratio: 16 / 10; }
 .project .img.wide,
 .project.size-lg .img { aspect-ratio: 16 / 9; }
+.project .img.banner { aspect-ratio: 920 / 430; }
+.project .img.banner img { object-fit: contain; }
+.project:hover .img.banner img { transform: none; }
 
 @media (max-width: 900px) {
   .project.size-lg,
@@ -916,6 +948,9 @@ img {
   overflow: hidden;
   border: 1px solid var(--rule);
 }
+
+.single .hero-img.banner { aspect-ratio: 920 / 430; }
+.single .hero-img.banner img { object-fit: contain; }
 
 .single .hero-img img {
   width: 100%;

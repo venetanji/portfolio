@@ -16,8 +16,22 @@ const projects = (await getCollection("projects", ({ data }) => !data.draft))
     return db - da;
   });
 
-// Teaching entries use their first link as the direct route to course materials.
-const courses = projects.filter((p) => p.data.tags?.includes("Teaching"));
+// Group the existing collection by its editorial tags. Untagged work stays
+// visible under creative research rather than silently dropping from the site.
+const projectGroup = (p: (typeof projects)[number]) => {
+  const tags = p.data.tags ?? [];
+  if (tags.includes("Teaching")) return "teaching";
+  if (tags.includes("Film")) return "films";
+  if (tags.includes("Game") || tags.includes("Policy game")) return "games";
+  return "creative-research";
+};
+const workGroups = [
+  { id: "games", title: "Games", description: "Playable worlds, mechanics and interactive systems." },
+  { id: "films", title: "Films", description: "Generative cinema, visual storytelling and music videos." },
+  { id: "teaching", title: "Courses", description: "Teaching agentic software engineering and AI in design at PolyU." },
+  { id: "creative-research", title: "Creative research & installations", description: "Experiments across generative AI, sound, robotics and interaction." },
+].map((group) => ({ ...group, entries: projects.filter((p) => projectGroup(p) === group.id) }))
+  .filter((group) => group.entries.length > 0);
 
 const publications = (await getCollection("publications", ({ data }) => !data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
@@ -36,10 +50,10 @@ const sizePattern = ["size-lg", "size-md", "size-md", "size-sm", "size-sm", "siz
     </div>
     <div class="scrim"></div>
     <div class="content">
-      <p class="tag">Researcher · Generative AI · Creative code</p>
+      <p class="hero-name">Giovanni Lion</p>
       <h1>
-        Giovanni <span class="marked">Lion</span><br />
-        builds with code, agents and noise.
+        <span class="marked">Agentic engineering</span><br />
+        for games and media.
       </h1>
       <p class="lede">{site.bio}</p>
       <div class="meta">
@@ -89,40 +103,53 @@ const sizePattern = ["size-lg", "size-md", "size-md", "size-sm", "size-sm", "siz
 
   <section class="section" id="work">
     <div class="wrap">
-      <p class="eyebrow">Selected work</p>
-      <h2 style="max-width:20ch; margin-bottom:3rem;">
-        Film, games, teaching and installations.
-      </h2>
-      <div class="projects">
-        {projects.map((p, i) => {
-          const sz = sizePattern[i % sizePattern.length];
-          const img = getProjectImage(p.id);
-          const image = typeof p.data.image === "object" ? p.data.image : undefined;
-          const sizes = sz === "size-lg"
-            ? "min(92vw, 1200px)"
-            : `(max-width: 900px) 92vw, ${sz === "size-md" ? "46vw" : "30vw"}`;
-          return (
-            <a class:list={["project", sz]} href={`/projects/${p.id}`}>
-              {img && (
-                <div class:list={["img", { wide: image?.wide }]}>
-                  <Image
-                    src={img}
-                    alt={image?.alt ?? p.data.title}
-                    widths={[480, 800, 1200]}
-                    sizes={sizes}
-                  />
-                </div>
-              )}
-              <div class="meta-row" style="margin-top:1rem">
-                <span>{getYear(p.data.date) || "—"}</span>
-                <span>{p.data.featured ? "★ Featured" : p.data.tags?.[0] ?? "Project"}</span>
-              </div>
-              <h3>{p.data.title}</h3>
-              <p>{p.data.subtitle ?? p.data.summary ?? ""}</p>
-            </a>
-          );
-        })}
-      </div>
+      <h2 class="work-title">Selected work</h2>
+      <nav class="work-nav" aria-label="Work categories">
+        {workGroups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
+      </nav>
+      {workGroups.map((group) => (
+        <section class="work-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+          <div class="work-group-heading">
+            <h3 id={`${group.id}-title`}>{group.title}</h3>
+            <p>{group.description}</p>
+          </div>
+          <div class="projects">
+            {group.entries.map((p, i) => {
+              const sz = group.id === "games" || group.id === "teaching"
+                ? "size-md"
+                : group.id === "films" ? (i === 0 ? "size-lg" : "size-md")
+                : sizePattern[i % sizePattern.length];
+              const img = getProjectImage(p.id);
+              const image = typeof p.data.image === "object" ? p.data.image : undefined;
+              const sizes = sz === "size-lg"
+                ? "min(92vw, 1200px)"
+                : `(max-width: 900px) 92vw, ${sz === "size-md" ? "46vw" : "30vw"}`;
+              return (
+                <a class:list={["project", sz]} href={`/projects/${p.id}`}>
+                  {img && (
+                    <div class:list={["img", { wide: image?.wide, banner: image?.banner }]}>
+                      <Image src={img} alt={image?.alt ?? p.data.title} widths={[480, 800, 1200]} sizes={sizes} />
+                    </div>
+                  )}
+                  <div class="meta-row" style="margin-top:1rem">
+                    <span>{getYear(p.data.date) || "—"}</span>
+                    <span>{p.data.featured ? "★ Featured" : p.data.tags?.[0] ?? "Project"}</span>
+                  </div>
+                  <h4>{p.data.title}</h4>
+                  <p>{p.data.subtitle ?? p.data.summary ?? ""}</p>
+                </a>
+              );
+            })}
+          </div>
+          {group.id === "teaching" && (
+            <nav class="course-links" aria-label="Course materials">
+              {group.entries.map((p) => p.data.links?.[0] && (
+                <a class="cta" href={p.data.links[0].url}>{p.data.links[0].name} ↗</a>
+              ))}
+            </nav>
+          )}
+        </section>
+      ))}
     </div>
   </section>
 
@@ -153,29 +180,6 @@ const sizePattern = ["size-lg", "size-md", "size-md", "size-sm", "size-sm", "siz
               </ul>
             </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="teaching">
-    <div class="wrap">
-      <p class="eyebrow">Teaching &amp; open source</p>
-      <h2 style="max-width:24ch; margin-bottom:3rem;">
-        Course materials from PolyU School of Design.
-      </h2>
-      <div class="repo-grid">
-        {courses.map(({ id, data }) => (
-          <article class="repo">
-            <span class="repo-tag">{id} · {getYear(data.date)}</span>
-            <h3><a href={`/projects/${id}`}>{data.title}&nbsp;→</a></h3>
-            <p>{data.summary}</p>
-            {data.links?.[0] && (
-              <div class="repo-cta">
-                <a class="cta" href={data.links[0].url}>{data.links[0].name}&nbsp;↗</a>
-              </div>
-            )}
-          </article>
         ))}
       </div>
     </div>
